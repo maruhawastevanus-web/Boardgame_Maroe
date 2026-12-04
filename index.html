@@ -1829,6 +1829,26 @@ background-image:linear-gradient(90deg,transparent calc(33.333% - .5px),rgba(233
 .tw .twdiv::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;transform:rotate(45deg);background:#142018;border:1px solid rgba(217,164,65,.7)}
 .tw .twtbl>div{background:#0c110f;border:2px solid #02060f;box-shadow:inset 0 0 0 1px #4a3120}
 </style>
+<style id="resp-layer">
+/* ---- Responsive layer HP vs PC: additive, no game logic touched ---- */
+/* Semua perangkat: tanpa delay double-tap, tidak ketarik pull-to-refresh saat main */
+button,a.lt,.dbtn,.btn,.card,.chip,.slot,.slot2,.dsbig{touch-action:manipulation}
+body:not(.lob){overscroll-behavior-y:contain}
+.bj .felt{min-height:min(74dvh,640px)}
+/* HP landscape / layar pendek: header tidak makan tempat */
+@media (max-height:520px){.top{position:static}}
+/* Laptop/PC: pakai lebar layar, kontrol selalu kelihatan tanpa scroll */
+@media (min-width:1000px) and (min-height:560px){
+  .wrap{max-width:1180px}
+  .cgs{grid-template-columns:repeat(3,1fr)}
+  .sgs{grid-template-columns:repeat(4,1fr)}
+  .tw .dsw:has(>.twsc),.ds .dsw:has(>.dssc){display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,1fr);column-gap:14px;row-gap:10px;align-items:start}
+  .tw .dsw:has(>.twsc)>*,.ds .dsw:has(>.dssc)>*{grid-column:2}
+  .tw .dsw:has(>.twsc)>.dsbar,.ds .dsw:has(>.dssc)>.dsbar{grid-column:1/-1}
+  .tw .dsw:has(>.twsc)>.twsc,.ds .dsw:has(>.dssc)>.dssc{grid-column:1;grid-row:2/span 12;position:sticky;top:12px}
+  .ds .dsw:has(>.dssc)>.dsact,.tw .dsw:has(>.twsc)>.dsact{position:static;margin-inline:0;padding:4px 0 0;background:none}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
